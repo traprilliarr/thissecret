@@ -426,11 +426,10 @@ elif halaman == "📉 Logistic Regression":
         else:
             X_train, X_test, y_train, y_test = PengolahData.siapkan_data(st.session_state.df, ukuran_test, state_acak)
             
-            # SIMPAN DATA KE SESSION STATE
             st.session_state.X_train = X_train
             st.session_state.X_test = X_test
             st.session_state.y_train = y_train
-            st.session_state.y_test = y_test  # INI YANG DITAMBAHKAN
+            st.session_state.y_test = y_test  
             
             if X_train is None:
                 st.error("Gagal mempersiapkan data!")
@@ -683,10 +682,8 @@ elif halaman == "📊 Perbandingan Model":
             else:
                 st.warning("⚠️ Tidak ada data y_test yang tersedia. Silakan train model terlebih dahulu.")
                 st.info("y_test hanya akan tersedia setelah Anda melakukan training di halaman Random Forest atau Logistic Regression.")
-                # Coba gunakan y_test dari salah satu model yang sudah ditrain
                 for nama_model, data_model in st.session_state.models.items():
                     if 'y_pred_proba' in data_model:
-                        # Gunakan y_test dari data split yang disimpan di session state saat training
                         st.info(f"Mencoba menggunakan y_test dari model {nama_model}...")
             
             fig.add_trace(go.Scatter(x=[0, 1], y=[0, 1],
@@ -700,7 +697,6 @@ elif halaman == "📊 Perbandingan Model":
                              height=500)
             st.plotly_chart(fig, use_container_width=True)
             
-            # Tampilkan classification report untuk semua model
             st.markdown("### 📋 Komparasi Classification Report")
             
             for nama_model, data_model in st.session_state.models.items():
